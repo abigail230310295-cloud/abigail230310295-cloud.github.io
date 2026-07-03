@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Memorama LUIS ANGEL RODRIGUEZ ROSAS</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- CSS -->
+    <!-- efectos visuales -->
+    <style>
+        :root {
+            --w: calc(70vw / 6);
+            --h: calc(70vh / 4);
+        }
+
+        * {
+            transition: all 0.5s;
+        }
+
+        body {
+            padding: 0;
+            margin: 0;
+            -webkit-perspective: 1000;
+			background-image: url("https://thfvnext.bing.com/th/id/R.b73e71a2be38c78d8e7f0b22ecf44a5d?rik=%2blcjC6Zrrue2%2fQ&riu=http%3a%2f%2f25.media.tumblr.com%2fdfd4d57eb2271931d1e4b600bf0dd280%2ftumblr_mlth9ySLR61rasa9jo1_500.gif&ehk=h5tQjngmjcjt6AiyCNVt%2byYnoaCV5%2bOfhMDm6NmyO3w%3d&risl=&pid=ImgRaw&r=0");
+		    min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            font-family: calibri;
+        }
+
+        div {
+            display: inline-block;
+        }
+
+        .area-tarjeta,
+        .tarjeta,
+        .cara {
+            cursor: pointer;
+            width: var(--w);
+            min-width: 100px;
+            height: var(--h);
+        }
+
+        .tarjeta {
+            position: relative;
+            transform-style: preserve-3d;
+            animation: iniciar 5s;
+        }
+
+        .cara {
+            position: absolute;
+            backface-visibility: hidden;
+            box-shadow: inset 0 0 0 5px white;
+            font-size: 500%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .trasera {
+           background-color:hsla(0.9turn,100%,40%,0.4);
+            transform: rotateY(180deg);
+        }
+
+        .superior {
+            background: linear-gradient(white, violet);
+        }
+
+        .nuevo-juego {
+            cursor: pointer;
+            background: linear-gradient(violet, white);
+            padding: 20px;
+            border-radius: 50px;
+            border: white 5px solid;
+            font-size: 130%;
+        }
+
+        @keyframes iniciar {
+
+            20%,
+            90% {
+                transform: rotateY(180deg);
+            }
+
+            0%,
+            100% {
+                transform: rotateY(0deg);
+            }
+        }
+    </style>
+
+    <!-- HTML -->
+    <!-- estructura visual -->
+
+    <div id="tablero">
+    </div>
+
+    <br>
+
+    <div class="nuevo-juego" onclick="generarTablero()">
+        New Game
+    </div>
+
+    <!-- JS -->
+    <!-- parte lógica -->
+    <script>
+
+        let iconos = []
+        let selecciones = []
+
+        generarTablero()
+
+        function cargarIconos() {
+            iconos = [
+           <!--AQUI INSERTA TUS DOCE IMAGENES-->
+				'<img src="img/1.png" width="80%">',
+                '<img src="https://www.bing.com/images/search?view=detailV2&ccid=gyFgqw4m&id=464A8FFDBEB7DEE231B923EC89486A650A6D3B62&thid=OIP.gyFgqw4ml9dToLXVHgmGoAHaE8&mediaurl=https%3a%2f%2flh7-us.googleusercontent.com%2fTqjhLaH_yNa7qP6OuuAMCRdXRAbITeiUXTjsWK55V5EnJNwMn2HTQCAWBsTnQmXah4VRpfmGh9qRKYEqjuBui00FSU7A8gK8MO5R02HNrSgaDLyxqmZb6u4fhGLBHPKbRTA7ApzKBnEZvSEfjpt7h3c&cdnurl=https%3a%2f%2fthfvnext.bing.com%2fth%2fid%2fR.832160ab0e2697d753a0b5d51e0986a0%3frik%3dYjttCmVqSInsIw%26pid%3dImgRaw%26r%3d0&exph=926&expw=1389&q=skateboard+que+es+&FORM=IRPRST&ck=CC32B943A6F77FC91F6600FD3F569B48&selectedIndex=33&itb=0.PNG" width="80%">',
+			    '<img src="https://thfvnext.bing.com/th/id/OIP.dNQXKTPba5yVhVopvUmYgQHaE8?w=226&h=185&c=7&r=0&o=7&cb=thfvnextfalcon4&dpr=2.5&pid=1.7&rm=3.PNG" width="80%">',
+			    '<img src="https://www.bing.com/images/search?view=detailV2&ccid=qAiYcjIy&id=772C79CF52B3378B858C3097A1093ECA8D53D0B7&thid=OIP.qAiYcjIyrQledW1CV25DagHaHa&mediaurl=https%3a%2f%2fwww.nativeskatestore.co.uk%2fimages%2fx-grey-area-micahl-slingshot-skateboard-deck-8-25-p62631-142156_image.jpg&cdnurl=https%3a%2f%2fthfvnext.bing.com%2fth%2fid%2fR.a80898723232ad095e756d42576e436a%3frik%3dt9BTjco%252bCaGXMA%26pid%3dImgRaw%26r%3d0&exph=1000&expw=1000&q=skateboard+que+es+&FORM=IRPRST&ck=3CA81C9023A6738828ED950FEAD6EEEE&selectedIndex=67&itb=0" width="80%">',
+				'<img src="https://www.bing.com/images/search?view=detailV2&ccid=ppfi%2bZgB&id=FD81870C60463C20A7A226C9FCD1F86388F586D2&thid=OIP.ppfi-ZgBWj4po6Z9Q9xqwQHaFS&mediaurl=https%3a%2f%2fwww.fmp.es%2fwp-content%2fuploads%2f2016%2f04%2ffoto-skateboarding.jpg&cdnurl=https%3a%2f%2fthfvnext.bing.com%2fth%2fid%2fR.a697e2f998015a3e29a3a67d43dc6ac1%3frik%3d0ob1iGP40fzJJg%26pid%3dImgRaw%26r%3d0&exph=486&expw=680&q=skateboard+que+es+&FORM=IRPRST&ck=65F5CEE033BA5A2972589E5A6E2CC445&selectedIndex=68&itb=0.png" width="80%">',
+				'<img src="https://www.bing.com/images/search?view=detailV2&ccid=Qk4iQeA%2b&id=282FAF20ACFC031D3AB8972D26668FDE1F8B42B9&thid=OIP.Qk4iQeA-kY3hi5fD3k1xNAHaE2&mediaurl=https%3a%2f%2fwww.golf-novosancti.es%2fwp-content%2fuploads%2f2017%2f03%2ftrucos-para-hacer-skate-665x435.jpg&cdnurl=https%3a%2f%2fthfvnext.bing.com%2fth%2fid%2fR.424e2241e03e918de18b97c3de4d7134%3frik%3duUKLH96PZiYtlw%26pid%3dImgRaw%26r%3d0&exph=435&expw=665&q=skateboard+que+es+&FORM=IRPRST&ck=ECCD0342B0092449EC2BE80BC54B1ADA&selectedIndex=61&itb=0.png" width="80%">',
+     	        '<img src="https://www.bing.com/images/search?view=detailV2&ccid=wEgKAl07&id=98AD6E1CA7916D6DF6FB1C73DA3DC0841B1FF86D&thid=OIP.wEgKAl07O915tJtXOZjADgHaHa&mediaurl=https%3a%2f%2folimpiadas.es%2fwp-content%2fuploads%2f2024%2f01%2fdiferencias-entre-marcas-de-skateboards.webp&cdnurl=https%3a%2f%2fthfvnext.bing.com%2fth%2fid%2fR.c0480a025d3b3bdd79b49b573998c00e%3frik%3dbfgfG4TAPdpzHA%26pid%3dImgRaw%26r%3d0&exph=800&expw=800&q=skateboard+que+es+&FORM=IRPRST&ck=BFBE1BE161EF5D6FA14BF67215A99C31&selectedIndex=90&itb=0.png" width="80%">',
+                '<img src="https://www.bing.com/images/search?view=detailV2&ccid=E8Wjxzet&id=C049893E303387410270C2C33BDF4A90E0716F67&thid=OIP.E8WjxzetKBVcr0MzQBboYwHaJQ&mediaurl=https%3a%2f%2fskateorama.net%2fwp-content%2fuploads%2f2024%2f04%2fsj87xsps4b4-819x1024.jpg&cdnurl=https%3a%2f%2fthfvnext.bing.com%2fth%2fid%2fR.13c5a3c737ad28155caf43334016e863%3frik%3dZ29x4JBK3zvDwg%26pid%3dImgRaw%26r%3d0&exph=1024&expw=819&q=skateboard+que+es+&FORM=IRPRST&ck=5FA3407C83C73216A049B6439AE033A1&selectedIndex=93&itb=0.png" width="80%">',
+                '<img src="https://www.bing.com/images/search?view=detailV2&ccid=4hqz42%2fW&id=E599105B6F8E24E9B985EF86AC226ADB319F754A&thid=OIP.4hqz42_WyWZX3zCeJKmNOAHaEK&mediaurl=https%3a%2f%2ftiposde.net%2fwp-content%2fuploads%2f2023%2f07%2ftipos-de-skate-1024x576.jpg&cdnurl=https%3a%2f%2fthfvnext.bing.com%2fth%2fid%2fR.e21ab3e36fd6c96657df309e24a98d38%3frik%3dSnWfMdtqIqyG7w%26pid%3dImgRaw%26r%3d0&exph=576&expw=1024&q=skateboard+que+es+&FORM=IRPRST&ck=B13E996FC2774025BB7AB767424540F1&selectedIndex=103&itb=0.png" width="80%">',
+                '<img src="img/11.png" width="80%">',
+                '<img src="img/12.png" width="80%">',
+                '<img src="img/6.png" width="80%">',
+            ]
+        }
+
+        function generarTablero() {
+            cargarIconos()
+            let len = iconos.length
+            selecciones = []
+            let tablero = document.getElementById("tablero")
+            let tarjetas = []
+            
+            for (let i = 0; i < len*2; i++) {
+                tarjetas.push(`
+                <div class="area-tarjeta" onclick="seleccionarTarjeta(${i})">
+                    <div class="tarjeta" id="tarjeta${i}">
+                        <div class="cara trasera" id="trasera${i}">
+                            ${iconos[0]}
+                        </div>
+                        <div class="cara superior">
+						🛹
+						<!--https://emojiterra.com/es/mapas-es/   ENLACE PARA EMOJIS-->
+                           <!-- <i class="far fa-question-circle"></i>-->
+							<!-- <i class="fas fa-image"></i>      -->
+							<!--	<i class="far fa-heart"></i -->
+                        </div>
+                    </div>
+                </div>        
+                `)
+                if (i % 2 == 1) {
+                    iconos.splice(0, 1)
+                }
+            }
+            tarjetas.sort(() => Math.random() - 0.5)
+            tablero.innerHTML = tarjetas.join(" ")
+        }
+
+        function seleccionarTarjeta(i) {
+            let tarjeta = document.getElementById("tarjeta" + i)
+            if (tarjeta.style.transform != "rotateY(180deg)") {
+                tarjeta.style.transform = "rotateY(180deg)"
+                selecciones.push(i)
+            }
+            if (selecciones.length == 2) {
+                deseleccionar(selecciones)
+                selecciones = []
+            }
+        }
+
+        function deseleccionar(selecciones) {
+            setTimeout(() => {
+                let trasera1 = document.getElementById("trasera" + selecciones[0])
+                let trasera2 = document.getElementById("trasera" + selecciones[1])
+                if (trasera1.innerHTML != trasera2.innerHTML) {
+                    let tarjeta1 = document.getElementById("tarjeta" + selecciones[0])
+                    let tarjeta2 = document.getElementById("tarjeta" + selecciones[1])
+                    tarjeta1.style.transform = "rotateY(0deg)"
+                    tarjeta2.style.transform = "rotateY(0deg)"
+                }else{
+                    trasera1.style.background = "plum"
+                    trasera2.style.background = "plum"
+                }
+            }, 1000);
+        }
+
+    </script>
+
+</body>
+
+</html>
